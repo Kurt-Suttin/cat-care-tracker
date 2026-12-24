@@ -18,6 +18,8 @@ npm test -- --watch=false
 npm run build
 ```
 
+On iPhone, open the deployed site in Safari and choose Share > Add to Home Screen to use the Zeus icon.
+
 Vaccine and birthday countdowns use the current calendar date in America/Chicago and refresh hourly. Dates are compared as UTC calendar days to avoid daylight-saving and time-zone shifts. For a February 29 birthday, the countdown uses February 28 in non-leap years.
 
 ## Deploy to Vercel
