@@ -1,60 +1,25 @@
-# CatCareTracker
+# Cat Care Tracker
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.2.
+A static Angular app for Athena and Zeus's care records. All records are in `src/app/data/cats.ts`; there is no backend, login, or API. Active historical treatments and the open issue are reminders to confirm with a vet, not predicted due dates.
 
-## Development server
+## Run locally
 
-To start a local development server, run:
+Use Node.js 24.15 or newer in the Node 24 series (or another version supported by Angular 22).
 
-```bash
-ng serve
+```sh
+npm install
+npm start
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Open the address printed by the development server (usually http://localhost:4200). To run the unit tests and production build:
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
+```sh
+npm test -- --watch=false
+npm run build
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Countdowns use the current calendar date in America/Chicago and refresh hourly. Dates are compared as UTC calendar days to avoid daylight-saving and time-zone shifts.
 
-```bash
-ng generate --help
-```
+## Deploy to Vercel
 
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
-# cat-care-tracker
+Import this project into Vercel. Use `ng build` as the build command and `dist/cat-care-tracker/browser` as the output directory; `vercel.json` supplies these settings. Deploy as a static site. No environment variables or backend services are needed.

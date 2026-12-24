@@ -1,0 +1,108 @@
+<div class="page-shell">
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Cat Care Tracker home">
+      <span class="brand-mark" aria-hidden="true">✦</span>
+      <span>CAT CARE <b>TRACKER</b></span>
+    </a>
+    <span class="header-note"><span class="status-dot"></span> A LITTLE MORE PEACE OF MIND</span>
+  </header>
+
+  <main id="top">
+    <section class="intro">
+      <div>
+        <p class="eyebrow"><span class="tiny-star">✳</span> THEIR HEALTH, ALL IN ONE PLACE</p>
+        <h1>Cat Care Tracker<span class="heading-dot">.</span></h1>
+        <p class="intro-copy">A little record of the care that keeps your favorite companions feeling their best.</p>
+      </div>
+      <div class="intro-aside"><span>✳</span><p>Made for<br><strong>happy, healthy cats.</strong></p></div>
+    </section>
+
+    <section class="section-block" aria-labelledby="upcoming-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">KEEPING AN EYE ON</p><h2 id="upcoming-title">Upcoming care <span class="count">{{ upcoming.length }}</span></h2></div>
+        <p>Dates based on the Chicago calendar day.</p>
+      </div>
+      <div class="upcoming-grid">
+        @for (entry of upcoming; track entry.cat.name + entry.item.name + entry.item.date) {
+          <article class="upcoming-item" [class]="'upcoming-item ' + entry.color">
+            <div class="upcoming-top"><span class="cat-tag">{{ entry.cat.name }}</span><span class="vaccine-label">VACCINE</span></div>
+            <h3>{{ entry.item.name }}</h3>
+            <p class="due-date">Due {{ formatDate(entry.item.nextDue) }}</p>
+            <div class="countdown"><span class="countdown-dot"></span>{{ entry.label }}</div>
+          </article>
+        }
+      </div>
+    </section>
+
+    <section class="section-block confirmation-section" aria-labelledby="confirmation-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">A LITTLE FOLLOW-UP</p><h2 id="confirmation-title">Needs confirmation <span class="count">{{ confirmations.length }}</span></h2></div>
+        <p>These records don't include a documented outcome.</p>
+      </div>
+      <div class="confirmation-list">
+        @for (entry of confirmations; track entry.cat.name + entry.item.name + entry.item.date) {
+          <article class="confirmation-item">
+            <span class="warning-icon" aria-hidden="true">!</span>
+            <div class="confirmation-content">
+              <h3>{{ entry.cat.name }} <span>·</span> {{ entry.item.name }}</h3>
+              @if (entry.item.details) {
+                <p>{{ entry.item.details }}</p>
+              } @else {
+                <p>Recorded as Active on {{ formatDate(entry.item.date) }}; no later entry is recorded.</p>
+              }
+            </div>
+            <span class="confirm-label">Confirm with vet <span aria-hidden="true">↗</span></span>
+          </article>
+        }
+      </div>
+    </section>
+
+    <section class="section-block cats-section" aria-labelledby="cats-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">THE WHOLE PICTURE</p><h2 id="cats-title">Meet the cats <span class="count">2</span></h2></div>
+        <p>A little about them, and all their care in one place.</p>
+      </div>
+      <div class="cats-grid">
+        @for (cat of cats; track cat.name) {
+          <article class="cat-card">
+            <div class="cat-card-header">
+              <div class="avatar" [class.zeus]="cat.name === 'Zeus'" aria-hidden="true">{{ cat.name.charAt(0) }}</div>
+              <div class="cat-title"><p class="eyebrow">CAT PROFILE</p><h3>{{ cat.name }}</h3><p>{{ cat.breed }} · {{ cat.coloring }}</p></div>
+              <span class="profile-sparkle" aria-hidden="true">✳</span>
+            </div>
+            <dl class="cat-facts">
+              <div><dt>SEX</dt><dd>{{ cat.sex }}</dd></div>
+              <div><dt>BIRTHDAY</dt><dd>{{ formatDate(cat.dob) }}</dd></div>
+              <div><dt>AGE</dt><dd>{{ ageFromDob(cat.dob, today()) }}</dd></div>
+            </dl>
+            <div class="history-heading"><div><p class="eyebrow">THE DETAILS</p><h4>Medical history</h4></div><span>{{ cat.history.length }} records</span></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr>
+                  <th scope="col" [attr.aria-sort]="ariaSort(cat.name, 'date')"><button type="button" (click)="sortBy(cat.name, 'date')">Date{{ sortLabel(cat.name, 'date') }}</button></th>
+                  <th scope="col" [attr.aria-sort]="ariaSort(cat.name, 'type')"><button type="button" (click)="sortBy(cat.name, 'type')">Type{{ sortLabel(cat.name, 'type') }}</button></th>
+                  <th scope="col" [attr.aria-sort]="ariaSort(cat.name, 'name')"><button type="button" (click)="sortBy(cat.name, 'name')">Record{{ sortLabel(cat.name, 'name') }}</button></th>
+                  <th scope="col" [attr.aria-sort]="ariaSort(cat.name, 'status')"><button type="button" (click)="sortBy(cat.name, 'status')">Status{{ sortLabel(cat.name, 'status') }}</button></th>
+                </tr></thead>
+                <tbody>
+                  @for (item of sortedHistory(cat); track $index) {
+                    <tr>
+                      <td class="date-cell">{{ formatDate(item.date) }}</td>
+                      <td><span class="type-label">{{ item.type }}</span></td>
+                      <td class="record-cell"><strong>{{ item.name }}</strong>
+                        @if (item.details) { <span class="record-detail">{{ item.details }}</span> }
+                        @if (item.nextDue) { <span class="record-detail">Next due {{ formatDate(item.nextDue) }}</span> }
+                      </td>
+                      <td><span class="record-status" [class.positive]="item.status === 'Positive' || item.status === 'Open'">{{ item.status }}</span></td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          </article>
+        }
+      </div>
+    </section>
+  </main>
+  <footer><span>✦ &nbsp; CAT CARE TRACKER</span><span>A little care goes a long way. ♡</span></footer>
+</div>
