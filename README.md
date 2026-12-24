@@ -1,6 +1,6 @@
 # Cat Care Tracker
 
-A static Angular app for Athena and Zeus's care records. All records are in `src/app/data/cats.ts`; there is no backend, login, or API. Active historical treatments and the open issue are reminders to confirm with a vet, not predicted due dates.
+A static Angular app for Athena and Zeus's profiles and care records. All records are in `src/app/data/cats.ts`; there is no backend, login, or API. Filter each cat's history by record type. Historical treatment statuses and the open issue remain in the history and are not predicted due dates.
 
 ## Run locally
 
@@ -18,7 +18,7 @@ npm test -- --watch=false
 npm run build
 ```
 
-Countdowns use the current calendar date in America/Chicago and refresh hourly. Dates are compared as UTC calendar days to avoid daylight-saving and time-zone shifts.
+Vaccine and birthday countdowns use the current calendar date in America/Chicago and refresh hourly. Dates are compared as UTC calendar days to avoid daylight-saving and time-zone shifts. For a February 29 birthday, the countdown uses February 28 in non-leap years.
 
 ## Deploy to Vercel
 

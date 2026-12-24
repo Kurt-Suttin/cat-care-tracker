@@ -56,3 +56,25 @@ export function ageFromDob(dob: string, today = todayInChicago()): string {
   }
   return parts.join(', ');
 }
+
+export function nextBirthday(dob: string, today = todayInChicago()): {
+  date: string;
+  days: number;
+  label: string;
+} {
+  const [, birthMonth, birthDay] = dob.split('-').map(Number);
+  const birthdayIn = (year: number) => {
+    const lastDay = new Date(Date.UTC(year, birthMonth, 0)).getUTCDate();
+    const day = Math.min(birthDay, lastDay);
+    return `${year}-${String(birthMonth).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+  };
+  const year = Number(today.slice(0, 4));
+  let date = birthdayIn(year);
+  if (date < today) date = birthdayIn(year + 1);
+  const { days } = countdown(date, today);
+  return {
+    date,
+    days,
+    label: days === 0 ? 'Birthday today!' : `${days} ${days === 1 ? 'day' : 'days'} until birthday`,
+  };
+}

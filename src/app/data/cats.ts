@@ -9,6 +9,7 @@ export interface HistoryItem {
 
 export interface Cat {
   name: string;
+  image: string;
   sex: string;
   dob: string;
   breed: string;
@@ -19,6 +20,7 @@ export interface Cat {
 export const CATS: Cat[] = [
   {
     name: 'Athena',
+    image: 'images/athena.png',
     sex: 'Female, spayed',
     dob: '2025-10-06',
     breed: 'Domestic Short Hair',
@@ -41,6 +43,7 @@ export const CATS: Cat[] = [
   },
   {
     name: 'Zeus',
+    image: 'images/zeus.png',
     sex: 'Male, neutered 2025-06-24',
     dob: '2025-03-26',
     breed: 'Domestic Short Hair',
